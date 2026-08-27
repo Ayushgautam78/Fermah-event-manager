@@ -8,29 +8,17 @@ import { ShieldCheck, PlusCircle, Calendar, ArrowRight, ExternalLink } from 'luc
 function Logo() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#00FFA3"/>
-            <stop offset="50%" stopColor="#00E5BF"/>
-            <stop offset="100%" stopColor="#00B4D8"/>
-          </linearGradient>
-          <filter id="navGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="1.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        <g filter="url(#navGlow)">
-          <rect x="2" y="2" width="7" height="6" rx="1.5" fill="url(#navLogoGrad)" />
-          <rect x="31" y="2" width="7" height="6" rx="1.5" fill="url(#navLogoGrad)" />
-          <rect x="2" y="7" width="36" height="8" rx="2" fill="url(#navLogoGrad)" />
-          <rect x="8" y="15" width="8" height="23" rx="2" fill="url(#navLogoGrad)" />
-          <rect x="24" y="15" width="8" height="23" rx="2" fill="url(#navLogoGrad)" />
-        </g>
-      </svg>
+      <img 
+        src="/logo.png" 
+        alt="Fermah Logo" 
+        style={{ 
+          width: '36px', 
+          height: '36px', 
+          borderRadius: '8px', 
+          objectFit: 'contain',
+          filter: 'drop-shadow(0 0 10px rgba(0, 242, 195, 0.4))'
+        }} 
+      />
       <span style={{ 
         fontFamily: "'Space Grotesk', sans-serif", 
         fontSize: '1.45rem', 
