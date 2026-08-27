@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Plus, Check, X, Trash2, Calendar, Users, Radio, ArrowLeft, Clock, User, Image as ImageIcon, Edit3 } from 'lucide-react';
+import { ShieldCheck, Plus, Check, X, Trash2, Calendar, Users, Radio, ArrowLeft, Clock, User, Image as ImageIcon, Edit3, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ClockTimePicker from '../components/ClockTimePicker';
 import CoolDatePicker from '../components/CoolDatePicker';
@@ -163,8 +163,19 @@ export default function AdminDashboard() {
   };
 
   useEffect(() => {
+    // Check persistent session
+    const session = localStorage.getItem('fermah_admin_session');
+    if (!session) {
+      navigate('/admin/login', { replace: true });
+      return;
+    }
     fetchData();
-  }, []);
+  }, [navigate]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('fermah_admin_session');
+    navigate('/');
+  };
 
   const handleApprove = async (id, body) => {
     await eventsService.approveHostRequest(id, body);
@@ -237,9 +248,18 @@ export default function AdminDashboard() {
           </div>
           <h1 style={{ fontSize: '2.6rem', color: '#ffffff' }}>Admin Dashboard</h1>
         </div>
-        <button className="btn btn-secondary" onClick={() => navigate('/')}>
-          <ArrowLeft size={15} /> View Public Stream
-        </button>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <button className="btn btn-secondary" onClick={() => navigate('/')}>
+            <ArrowLeft size={15} /> View Public Stream
+          </button>
+          <button 
+            className="btn btn-secondary" 
+            style={{ color: 'var(--danger)', borderColor: 'rgba(244, 63, 94, 0.4)', display: 'flex', alignItems: 'center', gap: '6px' }}
+            onClick={handleLogout}
+          >
+            <LogOut size={15} /> Log Out
+          </button>
+        </div>
       </div>
 
       <div className="admin-dashboard-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2.5rem' }}>

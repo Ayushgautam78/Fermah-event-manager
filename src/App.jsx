@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import HostEvent from './pages/HostEvent';
@@ -11,9 +11,9 @@ function Logo() {
       <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#00FFA3"/>
-            <stop offset="50%" stop-color="#00E5BF"/>
-            <stop offset="100%" stop-color="#00B4D8"/>
+            <stop offset="0%" stopColor="#00FFA3"/>
+            <stop offset="50%" stopColor="#00E5BF"/>
+            <stop offset="100%" stopColor="#00B4D8"/>
           </linearGradient>
           <filter id="navGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="1.5" result="blur" />
@@ -48,6 +48,15 @@ function Navigation() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const handleAdminClick = () => {
+    const session = localStorage.getItem('fermah_admin_session');
+    if (session) {
+      navigate('/admin/dashboard');
+    } else {
+      navigate('/admin/login');
+    }
+  };
+
   return (
     <nav className="nav">
       <div className="container nav-container">
@@ -68,7 +77,7 @@ function Navigation() {
           <button 
             className="btn btn-primary" 
             style={{ padding: '0.45rem 1.1rem', fontSize: '0.85rem' }} 
-            onClick={() => navigate('/admin/login')}
+            onClick={handleAdminClick}
           >
             <ShieldCheck size={14} /> Admin
           </button>
@@ -80,18 +89,31 @@ function Navigation() {
 
 function AdminLogin() {
   const navigate = useNavigate();
+
+  // Auto-redirect if already logged in (Persistent Session)
+  useEffect(() => {
+    const session = localStorage.getItem('fermah_admin_session');
+    if (session) {
+      navigate('/admin/dashboard', { replace: true });
+    }
+  }, [navigate]);
   
   const handleLogin = (e) => {
     e.preventDefault();
-    const user = e.target.username.value;
-    const pass = e.target.password.value;
+    const user = e.target.username.value.trim();
+    const pass = e.target.password.value.trim();
     
     const validUser = import.meta.env.VITE_ADMIN_USER || 'admin';
     const validPass = import.meta.env.VITE_ADMIN_PASS || 'fermah2026';
 
     if (user === validUser && pass === validPass) {
-      localStorage.setItem('fermah_admin_session', 'authenticated_' + Date.now());
-      navigate('/admin/dashboard');
+      // Store persistent session indefinitely until cache is cleared
+      localStorage.setItem('fermah_admin_session', JSON.stringify({
+        authenticated: true,
+        user: validUser,
+        timestamp: Date.now()
+      }));
+      navigate('/admin/dashboard', { replace: true });
     } else {
       alert('Invalid credentials. Default is admin / fermah2026 (or configure VITE_ADMIN_USER & VITE_ADMIN_PASS).');
     }
